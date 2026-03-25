@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>SchemeFinder | Discover Govt & Welfare Schemes</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f0f9f4;  /* soft green-white background */
+      color: #1a2c3e;
+      line-height: 1.5;
+    }
+
+    /* Color Theme: Green (#2e7d32), White (#ffffff), Blue (#1e3a8a) */
+    :root {
+      --primary-green: #2e7d32;
+      --green-light: #4caf50;
+      --green-soft: #e8f5e9;
+      --primary-blue: #6a8a1e;
+      --blue-light: #f63bda;
+      --white: #ffffff;
+      --gray-bg: #f8fafc;
+      --shadow-sm: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+      --shadow-md: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+    }
+
+    /* Utility */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Header / Nav */
+    .navbar {
+      background: var(--white);
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 2px solid var(--green-light);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 0.9rem 1.5rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--primary-blue);
+    }
+
+    .logo i {
+      color: var(--primary-green);
+      font-size: 1.9rem;
+    }
+
+    .logo span {
+      background: linear-gradient(135deg, #1e3a8a, #2e7d32);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #1f2937;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--primary-green);
+      border-bottom: 2px solid var(--primary-green);
+      padding-bottom: 4px;
+    }
+
+    .btn-outline {
+      border: 1.5px solid var(--primary-green);
+      background: transparent;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      color: var(--primary-green);
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-green);
+      color: white;
+    }
+
+    .btn-solid {
+      background: var(--primary-blue);
+      color: white;
+      border: none;
+      padding: 0.5rem 1.4rem;
+      border-radius: 40px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .btn-solid-green {
+      background: var(--primary-green);
+      color: white;
+    }
+
+    .btn-solid:hover {
+      background: #0f2b5e;
+      transform: translateY(-1px);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #eef7ee 0%, #ffffff 100%);
+      padding: 3rem 0 4rem 0;
+      border-bottom: 1px solid #c8e6c9;
+    }
+
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2rem;
+      justify-content: space-between;
+    }
+
+    .hero-text {
+      flex: 1;
+    }
+
+    .hero-text h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--primary-blue);
+      line-height: 1.2;
+    }
+
+    .hero-text .highlight {
+      color: var(--primary-green);
+    }
+
+    .hero-text p {
+      margin-top: 1rem;
+      font-size: 1.2rem;
+      color: #2d3e50;
+      max-width: 550px;
+    }
+
+    .search-card {
+      background: var(--white);
+      border-radius: 56px;
+      padding: 0.5rem 0.5rem 0.5rem 1.5rem;
+      display: flex;
+      margin-top: 2rem;
+      box-shadow: var(--shadow-md);
+      max-width: 550px;
+      border: 1px solid #cfe9cf;
+    }
+
+    .search-card input {
+      flex: 1;
+      border: none;
+      padding: 0.9rem 0;
+      font-size: 1rem;
+      outline: none;
+      background: transparent;
+    }
+
+    .search-card button {
+      background: var(--primary-green);
+      border: none;
+      border-radius: 40px;
+      padding: 0.7rem 1.8rem;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .hero-image {
+      flex: 0.8;
+      text-align: center;
+    }
+
+    .hero-image i {
+      font-size: 12rem;
+      color: #2e7d32;
+      opacity: 0.8;
+    }
+
+    /* Schemes Section (Cards) */
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 2rem 0 1rem;
+      color: var(--primary-blue);
+      border-left: 6px solid var(--primary-green);
+      padding-left: 1rem;
+    }
+
+    .scheme-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.8rem;
+      margin: 2rem 0 3rem;
+    }
+
+    .scheme-card {
+      background: white;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      border: 1px solid #d9f0da;
+    }
+
+    .scheme-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 30px -12px rgba(46,125,50,0.2);
+      border-color: #a5d6a7;
+    }
+
+    .card-header {
+      background: var(--green-soft);
+      padding: 1rem 1.5rem;
+      border-bottom: 2px solid var(--primary-green);
+    }
+
+    .card-header h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--primary-blue);
+    }
+
+    .card-body {
+      padding: 1.2rem 1.5rem;
+    }
+
+    .scheme-tag {
+      display: inline-block;
+      background: #e3f2fd;
+      color: var(--primary-blue);
+      border-radius: 30px;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.8rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .card-footer {
+      padding: 1rem 1.5rem 1.3rem;
+      border-top: 1px solid #e9f5e9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn-sm {
+      background: transparent;
+      border: 1px solid var(--primary-green);
+      padding: 0.4rem 1.2rem;
+      border-radius: 30px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s;
+      color: var(--primary-green);
+    }
+
+    .btn-sm:hover {
+      background: var(--primary-green);
+      color: white;
+    }
+
+    .eligibility-badge {
+      font-size: 0.8rem;
+      background: #f1f8e9;
+      padding: 0.2rem 0.7rem;
+      border-radius: 20px;
+    }
+
+    /* Eligibility checker mini */
+    .eligibility-cta {
+      background: linear-gradient(110deg, #e8f0fe 0%, #ffffff 100%);
+      border-radius: 2rem;
+      padding: 2rem;
+      margin: 2rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid #b9e0bb;
+    }
+
+    .eligibility-cta h3 {
+      color: var(--primary-blue);
+      font-size: 1.6rem;
+    }
+
+    /* Footer */
+    footer {
+      background: #0f2b2b;
+      color: #cfdfcf;
+      padding: 2.5rem 0 1.5rem;
+      margin-top: 3rem;
+      background: #0a2a2a;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .footer-links a {
+      color: #cfe9cf;
+      text-decoration: none;
+      margin-right: 1.5rem;
+    }
+
+    /* Modals */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      background: white;
+      max-width: 500px;
+      width: 90%;
+      border-radius: 2rem;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .close-modal {
+      float: right;
+      font-size: 1.7rem;
+      cursor: pointer;
+    }
+
+    /* responsive */
+    @media (max-width: 780px) {
+      .nav-container {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .hero-text h1 {
+        font-size: 2rem;
+      }
+      .hero-image i {
+        font-size: 7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation Bar (matches all pages concept) -->
+<div class="navbar">
+  <div class="nav-container">
+    <div class="logo">
+      <i class="fas fa-hand-holding-heart"></i>
+      <span>SchemeFinder</span>
+    </div>
+    <div class="nav-links">
+      <a href="#" class="active" data-nav="home">Home</a>
+      <a href="#" data-nav="schemes">Schemes</a>
+      <a href="#" data-nav="eligibility">Eligibility Checker</a>
+      <a href="#" data-nav="faq">FAQ</a>
+      <a href="#" data-nav="about">About</a>
+      <a href="#" data-nav="contact">Contact</a>
+      <a href="#" id="loginNavBtn" class="btn-outline">Login</a>
+      <a href="#" id="registerNavBtn" class="btn-solid">Register</a>
+    </div>
+  </div>
+</div>
+
+<!-- Main Content Container - dynamic views (SPA style frontend) -->
+<main id="app-root">
+  <!-- Home view loaded by default -->
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div>© 2025 SchemeFinder — bridging opportunities</div>
+      <div class="footer-links">
+        <a href="#" data-nav="privacy">Privacy</a>
+        <a href="#" data-nav="terms">Terms</a>
+        <a href="#" data-nav="contact">Support</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Modals (Login/Register) -->
+<div id="loginModal" class="modal">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <h2 style="color: var(--primary-blue);"><i class="fas fa-key"></i> Login</h2>
+    <form id="loginForm">
+      <input type="email" id="loginEmail" placeholder="Email address" required style="width:100%; margin:1rem 0; padding:0.8rem; border-radius:40px; border:1px solid #ccc;">
+      <input type="password" id="loginPassword" placeholder="Password" required style="width:100%; margin:1rem 0; padding:0.8rem; border-radius:40px;">
+      <button type="submit" class="btn-solid" style="width:100%; background:#2e7d32;">Sign In</button>
+    </form>
+    <p style="margin-top:1rem;">Demo: any email/password (frontend demo)</p>
+  </div>
+</div>
+
+<div id="registerModal" class="modal">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <h2 style="color: var(--primary-blue);"><i class="fas fa-user-plus"></i> Register</h2>
+    <form id="registerForm">
+      <input type="text" id="regName" placeholder="Full name" required style="width:100%; margin:0.5rem 0; padding:0.8rem; border-radius:40px;">
+      <input type="email" id="regEmail" placeholder="Email" required style="width:100%; margin:0.5rem 0; padding:0.8rem; border-radius:40px;">
+      <input type="password" id="regPassword" placeholder="Password" required style="width:100%; margin:0.5rem 0; padding:0.8rem; border-radius:40px;">
+      <button type="submit" class="btn-solid-green" style="width:100%; background:#1e3a8a;">Create Account</button>
+    </form>
+    <p class="demo-note" style="font-size:0.8rem;">Frontend demo — stored locally</p>
+  </div>
+</div>
+
+<script>
+  // ------------------------- FAKE DATA & SCHEMES -------------------------
+  const schemesData = [
+    { id: 1, name: "PM Kisan Samman Nidhi", category: "Agriculture", benefit: "₹6000/year", eligibility: "Small farmers", description: "Direct income support for landholding farmers." },
+    { id: 2, name: "Ayushman Bharat Yojana", category: "Health", benefit: "₹5 lakh insurance", eligibility: "Economically weak families", description: "Health coverage for secondary & tertiary care." },
+    { id: 3, name: "PM Awas Yojana (Urban)", category: "Housing", benefit: "Subsidy up to ₹2.67L", eligibility: "EWS/LIG categories", description: "Affordable housing for urban poor." },
+    { id: 4, name: "Startup India Seed Fund", category: "Entrepreneurship", benefit: "Seed funding up to ₹20L", eligibility: "DIPP recognized startups", description: "Support early stage startups." },
+    { id: 5, name: "National Scholarship Portal", category: "Education", benefit: "Merit-based scholarship", eligibility: "Students with family income < ₹2.5L", description: "Central scheme for pre-matric/post-matric." },
+    { id: 6, name: "Ujjwala Yojana", category: "Women & Child", benefit: "Free LPG connection", eligibility: "BPL women", description: "Clean cooking fuel for rural women." }
+  ];
+
+  // Helper to render scheme cards
+  function renderSchemeCards(filterText = "") {
+    let filtered = schemesData;
+    if (filterText.trim() !== "") {
+      filtered = schemesData.filter(s => s.name.toLowerCase().includes(filterText.toLowerCase()) || s.category.toLowerCase().includes(filterText.toLowerCase()) || s.eligibility.toLowerCase().includes(filterText.toLowerCase()));
+    }
+    if (filtered.length === 0) {
+      return `<div style="text-align:center; padding:3rem;">No schemes found. Try another keyword 🌱</div>`;
+    }
+    return `<div class="scheme-grid">
+      ${filtered.map(scheme => `
+        <div class="scheme-card">
+          <div class="card-header">
+            <h3>${scheme.name}</h3>
+          </div>
+          <div class="card-body">
+            <span class="scheme-tag"><i class="fas fa-tag"></i> ${scheme.category}</span>
+            <p style="margin: 0.5rem 0;"><strong>🎁 Benefit:</strong> ${scheme.benefit}</p>
+            <p><strong>👥 Eligibility:</strong> ${scheme.eligibility}</p>
+            <p class="eligibility-badge" style="margin-top:0.8rem;">${scheme.description.substring(0, 80)}...</p>
+          </div>
+          <div class="card-footer">
+            <button class="btn-sm view-details" data-id="${scheme.id}">View Details</button>
+            <span><i class="fas fa-leaf" style="color:#2e7d32;"></i> apply online</span>
+          </div>
+        </div>
+      `).join('')}
+    </div>`;
+  }
+
+  // Modal / UI state
+  let currentView = "home";
+  let currentSearch = "";
+
+  // render home (with search + scheme preview)
+  function renderHome() {
+    return `
+      <div class="hero">
+        <div class="container hero-grid">
+          <div class="hero-text">
+            <h1>Find the right <span class="highlight">Government Scheme</span> for your future</h1>
+            <p>Smart eligibility checker & curated schemes — Agriculture, Education, Health, Housing & more.</p>
+            <div class="search-card">
+              <input type="text" id="homeSearchInput" placeholder="Search by scheme name, category..." value="${currentSearch}">
+              <button id="homeSearchBtn"><i class="fas fa-search"></i> Search</button>
+            </div>
+          </div>
+          <div class="hero-image">
+            <i class="fas fa-chart-line"></i>
+          </div>
+        </div>
+      </div>
+      <div class="container">
+        <div class="section-title"><i class="fas fa-star-of-life" style="color:#2e7d32;"></i> Featured Schemes</div>
+        <div id="schemePreviewContainer">${renderSchemeCards(currentSearch)}</div>
+        <div class="eligibility-cta">
+          <div>
+            <h3><i class="fas fa-clipboard-list"></i> Check your eligibility in seconds</h3>
+            <p>Answer simple questions and find schemes tailored for you.</p>
+          </div>
+          <button id="eligibilityHeroBtn" class="btn-solid" style="background:#1e3a8a;">Check Now →</button>
+        </div>
+      </div>
+    `;
+  }
+
+  // Schemes full page
+  function renderSchemesPage() {
+    return `
+      <div class="container" style="padding: 2rem 0;">
+        <div class="section-title">📋 All Government Schemes</div>
+        <div style="display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap:wrap;">
+          <input type="text" id="schemeSearchInput" placeholder="Search schemes..." value="${currentSearch}" style="flex:1; padding: 0.8rem 1.2rem; border-radius: 40px; border: 1px solid #cbd5e1;">
+          <button id="schemeSearchBtn" class="btn-solid-green" style="background:#2e7d32;">Search</button>
+        </div>
+        <div id="allSchemesList">${renderSchemeCards(currentSearch)}</div>
+      </div>
+    `;
+  }
+
+  // Eligibility Checker page (interactive basic)
+  function renderEligibilityPage() {
+    return `
+      <div class="container" style="padding: 2rem 0;">
+        <div class="section-title"><i class="fas fa-check-circle"></i> Eligibility Checker</div>
+        <div style="background: white; border-radius: 2rem; padding: 2rem; box-shadow: var(--shadow-sm); margin-bottom: 2rem;">
+          <p>Answer a few questions to see matching schemes:</p>
+          <div style="margin: 1.5rem 0;">
+            <label><strong>1. Your annual family income?</strong></label><br>
+            <select id="incomeSelect" style="padding:0.6rem; border-radius: 40px; width:100%; max-width:300px; margin-top:0.5rem;">
+              <option value="low">Below ₹2.5 Lakhs</option>
+              <option value="medium">₹2.5 Lakhs - ₹5 Lakhs</option>
+              <option value="high">Above ₹5 Lakhs</option>
+            </select>
+          </div>
+          <div style="margin: 1.5rem 0;">
+            <label><strong>2. Category / Interest</strong></label><br>
+            <select id="categorySelect" style="padding:0.6rem; border-radius:40px; width:100%; max-width:300px;">
+              <option value="Agriculture">Agriculture/Farmer</option>
+              <option value="Health">Health/Insurance</option>
+              <option value="Housing">Housing</option>
+              <option value="Education">Education/Scholarship</option>
+              <option value="Entrepreneurship">Startup/Business</option>
+              <option value="Women & Child">Women & Child</option>
+            </select>
+          </div>
+          <button id="checkEligibilityBtn" class="btn-solid" style="background:#1e3a8a;">Check Matching Schemes</button>
+          <div id="eligibilityResult" style="margin-top: 2rem;"></div>
+        </div>
+      </div>
+    `;
+  }
+
+  function runEligibilityMatch() {
+    const income = document.getElementById("incomeSelect").value;
+    const category = document.getElementById("categorySelect").value;
+    let matched = schemesData.filter(s => s.category === category);
+    if (income === "low") {
+      matched = matched.filter(s => s.eligibility.toLowerCase().includes("bpl") || s.eligibility.toLowerCase().includes("economically") || s.eligibility.toLowerCase().includes("small"));
+    } else if (income === "medium") {
+      matched = matched.filter(s => s.eligibility.toLowerCase().includes("2.5") || s.eligibility.toLowerCase().includes("ews") || s.eligibility.toLowerCase().includes("middle"));
+    }
+    if(matched.length === 0) matched = schemesData.slice(0,2);
+    const resultDiv = document.getElementById("eligibilityResult");
+    resultDiv.innerHTML = `<h4>🎯 Recommended Schemes (${matched.length})</h4><div class="scheme-grid" style="grid-template-columns:1fr 1fr;">${matched.map(s => `<div class="scheme-card"><div class="card-header"><h3>${s.name}</h3></div><div class="card-body"><p>${s.description}</p><span class="scheme-tag">${s.category}</span></div></div>`).join('')}</div>`;
+  }
+
+  // FAQ Page
+  function renderFAQ() {
+    return `
+      <div class="container" style="padding: 2rem 0;">
+        <div class="section-title">❓ Frequently Asked Questions</div>
+        <div style="background: white; border-radius: 1.5rem; padding: 1.8rem;">
+          <div><strong>❓ How to apply for a scheme?</strong><br>Visit official portal or click 'apply online' after login (demo).</div>
+          <hr style="margin:1rem 0;">
+          <div><strong>❓ Is SchemeFinder free?</strong><br>Yes, completely free platform to discover central/state schemes.</div>
+          <hr style="margin:1rem 0;">
+          <div><strong>❓ How often are schemes updated?</strong><br>We refresh data monthly. For exact details, verify with official source.</div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderAbout() {
+    return `<div class="container" style="padding:3rem 0;"><div class="section-title">About SchemeFinder</div><p style="font-size:1.1rem;">We aim to simplify access to government welfare schemes. Our green & blue theme represents growth and trust. Developed with ❤️ to empower citizens.</p></div>`;
+  }
+  function renderContact() {
+    return `<div class="container" style="padding:3rem 0;"><div class="section-title">Contact Us</div><p>Email: support@schemefinder.gov.in  |  Helpline: 1800-XXX-YYY</p><i class="fas fa-envelope" style="color:#2e7d32;"></i> We're here to help.</div>`;
+  }
+  function renderProfile() { 
+    let user = localStorage.getItem("sf_user") ? JSON.parse(localStorage.getItem("sf_user")) : null;
+    if(!user) return `<div class="container" style="padding:3rem;"><div class="section-title">Profile</div><p>Please login to view your profile.</p><button id="redirectLogin" class="btn-solid">Login</button></div>`;
+    return `<div class="container" style="padding:3rem;"><div class="section-title"><i class="fas fa-user-circle"></i> Welcome, ${user.name}</div><p>Email: ${user.email}</p><p>Saved schemes: (coming soon)</p><button id="logoutBtnFront" class="btn-outline">Logout</button></div>`;
+  }
+
+  // View router
+  function loadView(viewName, searchValue = "") {
+    currentView = viewName;
+    if(searchValue !== undefined) currentSearch = searchValue;
+    const mainEl = document.getElementById("app-root");
+    let html = "";
+    switch(viewName) {
+      case "home": html = renderHome(); break;
+      case "schemes": html = renderSchemesPage(); break;
+      case "eligibility": html = renderEligibilityPage(); break;
+      case "faq": html = renderFAQ(); break;
+      case "about": html = renderAbout(); break;
+      case "contact": html = renderContact(); break;
+      case "profile": html = renderProfile(); break;
+      default: html = renderHome();
+    }
+    mainEl.innerHTML = html;
+    attachViewSpecificEvents(viewName);
+    updateActiveNav(viewName);
+  }
+
+  function attachViewSpecificEvents(view) {
+    if(view === "home") {
+      const searchBtn = document.getElementById("homeSearchBtn");
+      const searchInput = document.getElementById("homeSearchInput");
+      if(searchBtn) searchBtn.onclick = () => { currentSearch = searchInput.value; loadView("home", currentSearch); };
+      const eligibilityHero = document.getElementById("eligibilityHeroBtn");
+      if(eligibilityHero) eligibilityHero.onclick = () => loadView("eligibility");
+      attachSchemeDetailModals();
+    } 
+    if(view === "schemes") {
+      const searchBtn = document.getElementById("schemeSearchBtn");
+      const searchInput = document.getElementById("schemeSearchInput");
+      if(searchBtn) searchBtn.onclick = () => { currentSearch = searchInput.value; loadView("schemes", currentSearch); };
+      attachSchemeDetailModals();
+    }
+    if(view === "eligibility") {
+      const checkBtn = document.getElementById("checkEligibilityBtn");
+      if(checkBtn) checkBtn.onclick = runEligibilityMatch;
+    }
+    if(view === "profile") {
+      const logoutBtn = document.getElementById("logoutBtnFront");
+      if(logoutBtn) logoutBtn.onclick = () => { localStorage.removeItem("sf_user"); loadView("home"); };
+      const redirectLogin = document.getElementById("redirectLogin");
+      if(redirectLogin) redirectLogin.onclick = () => document.getElementById("loginModal").style.display = "flex";
+    }
+  }
+
+  function attachSchemeDetailModals() {
+    document.querySelectorAll(".view-details").forEach(btn => {
+      btn.onclick = (e) => {
+        const id = parseInt(btn.getAttribute("data-id"));
+        const scheme = schemesData.find(s => s.id === id);
+        if(scheme) alert(`📌 ${scheme.name}\n\n${scheme.description}\n\nBenefit: ${scheme.benefit}\nEligibility: ${scheme.eligibility}\n\nVisit official portal for application.`);
+      };
+    });
+  }
+
+  function updateActiveNav(view) {
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.classList.remove("active");
+      const navAttr = link.getAttribute("data-nav");
+      if((view === "home" && navAttr === "home") || (view === navAttr)) link.classList.add("active");
+    });
+  }
+
+  // Modal & login/register
+  function setupModals() {
+    const loginModal = document.getElementById("loginModal");
+    const registerModal = document.getElementById("registerModal");
+    document.getElementById("loginNavBtn").onclick = () => loginModal.style.display = "flex";
+    document.getElementById("registerNavBtn").onclick = () => registerModal.style.display = "flex";
+    document.querySelectorAll(".close-modal").forEach(close => close.onclick = function() { loginModal.style.display = "none"; registerModal.style.display = "none"; });
+    window.onclick = (e) => { if(e.target === loginModal) loginModal.style.display = "none"; if(e.target === registerModal) registerModal.style.display = "none"; };
+    document.getElementById("loginForm").onsubmit = (e) => { e.preventDefault(); localStorage.setItem("sf_user", JSON.stringify({name:"DemoUser", email:document.getElementById("loginEmail").value})); alert("Logged in (demo)"); loginModal.style.display="none"; loadView("profile"); };
+    document.getElementById("registerForm").onsubmit = (e) => { e.preventDefault(); let name = document.getElementById("regName").value; let email = document.getElementById("regEmail").value; localStorage.setItem("sf_user", JSON.stringify({name, email})); alert("Registration successful"); registerModal.style.display="none"; loadView("profile"); };
+  }
+
+  // navigation links handler
+  function bindNavLinks() {
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        const nav = link.getAttribute("data-nav");
+        if(nav === "home") loadView("home", "");
+        else if(nav === "schemes") loadView("schemes", "");
+        else if(nav === "eligibility") loadView("eligibility");
+        else if(nav === "faq") loadView("faq");
+        else if(nav === "about") loadView("about");
+        else if(nav === "contact") loadView("contact");
+        if(link.id === "loginNavBtn") return;
+        if(link.id === "registerNavBtn") return;
+      });
+    });
+    const profileCheck = () => { if(localStorage.getItem("sf_user")) loadView("profile"); else alert("Please login first"); };
+    // optional extra but keep smooth
+  }
+
+  // initial load
+  function init() {
+    setupModals();
+    bindNavLinks();
+    loadView("home", "");
+  }
+  init();
+</script>
+</body>
+</html>
